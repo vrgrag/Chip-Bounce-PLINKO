@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Solid dark background matches the in-app splash to avoid a white flash. -->
+    <item android:drawable="@color/launch_bg" />
+</layer-list>

@@ -1,0 +1,49 @@
+name: chipbouncegame
+description: "Chip Bounce - casual memory puzzle game"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  webview_flutter: ^4.10.0
+  shared_preferences: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.2
+
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: false
+  image_path: "assets/Icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#0A0E27"
+  adaptive_icon_foreground: "assets/Icon.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/bg1_asset.webp
+    - assets/bg2_asset.webp
+    - assets/bg3_asset.webp
+    - assets/circular_socket_asset.webp
+    - assets/circular_socket_designed_as_an_active_highlighted_asset.webp
+    - assets/collection_spheres_asset.webp
+    - assets/effects_asset.webp
+    - assets/Game_Name.webp
+    - assets/glass_platform_asset.webp
+    - assets/Horizontal_Loading_Screen.webp
+    - assets/Vertical_Loading_Screen.webp
+    - assets/question_asset.webp
+    - assets/selection_ring_for_a_memory_asset.webp
+    - assets/Icon.png

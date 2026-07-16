@@ -2,9 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../widgets/neon_widgets.dart';
+import '../wire/trail_pulse.dart';
 
-class HowToPlayScreen extends StatelessWidget {
+class HowToPlayScreen extends StatefulWidget {
   const HowToPlayScreen({super.key});
+
+  @override
+  State<HowToPlayScreen> createState() => _HowToPlayScreenState();
+}
+
+class _HowToPlayScreenState extends State<HowToPlayScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Trail.screen('how_to_play');
+  }
 
   @override
   Widget build(BuildContext context) {

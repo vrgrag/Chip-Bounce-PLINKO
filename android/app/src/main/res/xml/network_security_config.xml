@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Chip Bounce network security config.
+
+    Per gray_part_pitfalls.md §17: `cleartextTrafficPermitted="true"`
+    is REQUIRED on the base-config. Partners routinely ship HTTP push
+    URLs (`http://track.partner.com/...`, `http://afsub.com/push/...`)
+    and there is no reliable way to whitelist every future host. The
+    goal of the gray flow is to behave like Chrome, and Chrome on
+    Android does not block cleartext by default.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

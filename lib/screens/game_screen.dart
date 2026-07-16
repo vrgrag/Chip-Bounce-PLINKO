@@ -9,6 +9,7 @@ import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/ball_widget.dart';
 import '../widgets/neon_widgets.dart';
+import '../wire/trail_pulse.dart';
 
 enum _Phase { intro, demo, recall, feedback, complete, gameOver }
 
@@ -52,6 +53,8 @@ class _GameScreenState extends State<GameScreen>
     final s = StorageService.instance;
     _level = s.maxLevel;
     _setupLevel();
+    Trail.screen('game');
+    Trail.tag('level', '$_level');
   }
 
   @override
@@ -223,6 +226,9 @@ class _GameScreenState extends State<GameScreen>
       await storage.setCurrentStreak(_streak);
       await storage.setSolvedTotal(storage.solvedTotal + 1);
       await storage.setMaxLevel(max(storage.maxLevel, _level));
+      Trail.event('game_level_win');
+      Trail.tag('level', '$_level');
+      Trail.tag('score', '$_score');
       _hapticSuccess();
 
       _phaseTimer = Timer(const Duration(milliseconds: 1500), () {
@@ -245,6 +251,9 @@ class _GameScreenState extends State<GameScreen>
       _phaseTimer = Timer(const Duration(milliseconds: 1600), () {
         if (!mounted) return;
         if (_lives <= 0) {
+          Trail.event('game_over');
+          Trail.tag('level', '$_level');
+          Trail.tag('score', '$_score');
           setState(() => _phase = _Phase.gameOver);
           _showGameOverDialog();
         } else {

@@ -8,6 +8,10 @@
 
     <!-- Theme applied to the Android Window as soon as Flutter has taken over. -->
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
-        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <!-- Report the display-cutout inset even while system bars are
+             hidden, so the WebView can keep a safe zone around the
+             camera notch in landscape (per user requirement). -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 </resources>

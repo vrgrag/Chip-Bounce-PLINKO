@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
+import '../wire/trail_pulse.dart';
 import '../widgets/neon_widgets.dart';
 import 'game_screen.dart';
 import 'settings_screen.dart';
@@ -21,6 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    Trail.screen('menu');
     SystemChrome.setPreferredOrientations(const [
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,

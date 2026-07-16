@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/neon_widgets.dart';
+import '../wire/trail_pulse.dart';
 import 'game_screen.dart';
 
 class DailyQuest {
@@ -27,8 +28,19 @@ class DailyQuest {
   bool get done => current >= target;
 }
 
-class DailyScreen extends StatelessWidget {
+class DailyScreen extends StatefulWidget {
   const DailyScreen({super.key});
+
+  @override
+  State<DailyScreen> createState() => _DailyScreenState();
+}
+
+class _DailyScreenState extends State<DailyScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Trail.screen('daily');
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/neon_widgets.dart';
+import '../wire/trail_pulse.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -18,6 +19,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    Trail.screen('settings');
     final s = StorageService.instance;
     _sound = s.soundOn;
     _haptics = s.hapticsOn;
